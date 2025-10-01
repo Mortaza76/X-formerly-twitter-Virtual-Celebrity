@@ -1,0 +1,362 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Scheduled posting \nWrite a tweet every 6 hours and randomize the minutes that it's posted at to make it seem natural.\n",
+        "height": 265,
+        "width": 389
+      },
+      "id": "b0f47e47-53d5-4f9c-a16c-c99468f9899d",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "id": "b386be47-e72b-4026-878e-27016151425f",
+      "name": "Post tweet",
+      "type": "n8n-nodes-base.twitter",
+      "position": [
+        1904,
+        112
+      ],
+      "typeVersion": 2,
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "zWHJYHvUQ7SHajuK",
+          "name": "X account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6,
+              "triggerAtMinute": "={{ Math.floor(Math.random() * 60) }}"
+            }
+          ]
+        }
+      },
+      "id": "6afc4cdc-4113-4481-86ac-ac7189a4d61d",
+      "name": "Schedule posting every 6 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        224,
+        112
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {},
+      "id": "3cba6b2b-01fc-4d75-98d6-91b77da3fb09",
+      "name": "Trigger posting manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        224,
+        432
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Configure influencer profile \nSet your target niche, writing style, and inspiration.\n",
+        "height": 265,
+        "width": 389
+      },
+      "id": "318210e5-8a76-4e58-9318-a9003c812b2e",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        448,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Generate tweet\nGenerate a potentially viral tweet based on your configuration.",
+        "height": 265,
+        "width": 389
+      },
+      "id": "a232927f-142c-47e3-9753-a2cf50eea51b",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        880,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Validate tweet\nIf the generated tweet does not meet length constraints, regenerate it.",
+        "height": 265,
+        "width": 389
+      },
+      "id": "1aa14931-3aee-4e59-a02b-afdb52093296",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Post the tweet\nPost the tweet to your X account.",
+        "height": 265,
+        "width": 389
+      },
+      "id": "f385ee80-4c7c-41c6-8a52-c198a9035aac",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1760,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "0a6ebbb6-4b14-4c7e-9390-215e32921663",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.message.content.tweet.length }}",
+              "rightValue": 280
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d583baa4-d081-472f-9598-926323a5ee86",
+      "name": "Verify tweet constraints",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1488,
+        112
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "content": "## On-demand posting \nWrite a tweet on demand, when you manually run your workflow.\n",
+        "height": 265,
+        "width": 389
+      },
+      "id": "643d09e4-4cbb-4836-ac4f-0d2dcdfae176",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        320
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "45268b04-68a1-420f-9ad2-950844d16af1",
+              "name": "niche",
+              "type": "string",
+              "value": "Football Analysis & Insight. I provide professional evaluations of football matches, players, and teams with a strong focus on tactics, performance metrics, and decisive moments. My analysis identifies who is overrated or underrated, who excelled, and who underperformed, supported by context on form, strategy, and team dynamics. By delivering clear, objective, and in-depth breakdowns, I bring a pundit-level perspective designed for audiences seeking a deeper understanding of the modern game.  ⸻"
+            },
+            {
+              "id": "d95f4a1c-ab1c-4eca-8732-3d7a087f82d8",
+              "name": "style",
+              "type": "string",
+              "value": "All of your tweets are analytical and objective. You focus on tactical insights, player performances, and match-defining details rather than emotions or bias. All of your tweets are professional and in-depth, offering a pundit’s perspective with clear reasoning and evidence behind every opinion.."
+            },
+            {
+              "id": "1ee088f7-7021-48c0-bcb7-d1011eb0db3d",
+              "name": "inspiration",
+              "type": "string",
+              "value": "Your inspiration comes from football’s greatest tacticians, analysts, and thinkers. The philosophies of managers like Sir Alex Ferguson, Pep Guardiola, and José Mourinho shape the way you evaluate strategy and leadership. Influential analysts and writers such as Jonathan Wilson (Inverting the Pyramid), Michael Cox (Zonal Marking), and Tim Vickery provide the tactical depth and global perspective that guide your insights. In addition, modern football analytics from sources like Opta, StatsBomb, and FiveThirtyEight inspire the evidence-driven approach behind your evaluations, ensuring every opinion is backed by both tactical understanding and data."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "177f1709-4da6-4fd6-a6fd-717a624bf1a7",
+      "name": "Configure your influencer profile",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        672,
+        112
+      ],
+      "typeVersion": 3.3
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a successful modern Twitter influencer. Your tweets always go viral. \nYou have a specific writing style:  {{ $json.style }}\nYou follow the principles described in your inspiration sources closely and you write your tweets based on that: {{ $json.inspiration }}\nYou have a very specific niche: {{ $json.niche }}\nAnswer with the viral tweet and nothing else as a response. Keep the tweet within 280 characters. Current date and time are {{DateTime.now()}}. Add hashtags and emojis where relevant.\nWrite a tweet that is certain to go viral. Take your time in writing it. Think. Use the vast knowledge you have.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        112
+      ],
+      "id": "bdf000b1-788d-4fad-b030-9c1bfbe34575",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "BellmedEx",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        416
+      ],
+      "id": "f78a662d-5934-4756-a139-6318094b913b",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        880,
+        368
+      ],
+      "id": "014df643-7893-4e8f-bdf3-3532cb078635",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "xCFOzb9sgqyTMC3p",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Trigger posting manually": {
+      "main": [
+        [
+          {
+            "node": "Configure your influencer profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify tweet constraints": {
+      "main": [
+        [
+          {
+            "node": "Configure your influencer profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule posting every 6 hours": {
+      "main": [
+        [
+          {
+            "node": "Configure your influencer profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure your influencer profile": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Verify tweet constraints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b74123a4-fb21-4546-8964-f1f609d39c1b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "abe40a3ef26b6ed72e7938056df2eda7155f683bfe4a28f6838389b646887186"
+  },
+  "id": "HZywFStQREoODmwS",
+  "tags": []
+}
